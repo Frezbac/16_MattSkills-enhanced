@@ -1,9 +1,9 @@
 ---
-name: parallel-task-handoff
+name: 16-mattskills-enhanced
 description: 在当前项目担任组长，接手已有实施工单，派给独立执行会话，跟进续办、返修和共用前置，逐票独立审核并按批交付。适用于 to-tickets、triage 或项目已有的实施票。
 ---
 
-# 并行任务交接 · 组长
+# 16_MattSkills-enhanced · 组长
 
 用调用项目的工单跟踪器、工作树和组账。维护本技能的仓库只提供流程。先从用户指定的项目或当前工作目录确定目标仓库，读取其项目指令、工单约定、相关术语和批次说明。核对工单所属仓库；Wayfinder 决策票继续走决策流程。
 
