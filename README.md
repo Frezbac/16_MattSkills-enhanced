@@ -19,3 +19,36 @@ python install_skill.py deepseek
 | DeepSeek Harness | 安装用户级技能入口，使用手动交接。当前支持的兼容桥缺少本流程所需的手停与接手状态组合。 |
 
 同一批次使用同一种宿主。组长的操作步骤、自动模式的启用条件及手动交接步骤见[技能说明](skills/mattskills-enhanced/SKILL.md)。
+
+## 配置交接 hook
+
+[hook 源码和安装器](skills/mattskills-enhanced/scripts/handoff.py)随仓库发布。以下示例用于 Windows PowerShell。从本仓库根目录执行，先安装 Codex 技能入口，再为当前用户注册 hook。
+
+```powershell
+python install_skill.py codex
+$hook = (Resolve-Path 'skills/mattskills-enhanced/scripts/handoff.py').Path
+python -I $hook ensure --host codex
+```
+
+| 配置项 | 位置或行为 |
+| --- | --- |
+| Codex 注册文件 | 默认是用户目录下的 `.codex/hooks.json`。设置了 `CODEX_HOME` 时使用该目录中的 `hooks.json`。 |
+| 注册事件 | `UserPromptSubmit` 记录会话忙碌，`Stop` 检查自然结束，`Interrupt` 处理用户手动停止。安装器保留其他 hook。 |
+| 本机运行文件 | 安装器将处理程序复制到用户目录的 `.mattskills-enhanced/mattskills_handoff.py`。更新仓库后重跑 `ensure` 即可同步。 |
+| 注册结果 | `installed/repaired` 表示已安装或修复；已有可用注册和相同程序时返回 `skipped`。已有配置需要变更时，其原始内容备份在用户目录的 `.mattskills-enhanced/`。 |
+| 交接状态 | 登记参与会话后，状态保存在同一目录的 `handoffs.sqlite3`。数据库、回执和本机配置均由使用者本地维护。 |
+
+### 确认当前会话已加载
+
+按 Codex 提示加载或信任 hook。将示例值替换为实际组长会话 ID、项目根目录、批次和该会话的工作目录。执行者也用同样的命令登记，使用自己的会话 ID 和工作树目录。
+
+```powershell
+python -I $hook register '组长会话ID' 'D:\work\project' 'batch-01' 'D:\work\project'
+python -I $hook status '组长会话ID'
+```
+
+在已登记的会话提交下一条正常提示后，再查 `status`。`session.seen` 会记录最近收到的实际事件，如 `UserPromptSubmit`。如果它一直为空，核对会话 ID、实际工作目录及宿主的加载状态，期间采用手动交接。五分钟检查从确认送达并执行 `delivered` 后开始，具体用法见[登记与回执](skills/mattskills-enhanced/SKILL.md#codex-登记与回执)。
+
+### Claude Code 和 DeepSeek Harness
+
+为对应宿主运行上方的技能入口安装命令。在 PowerShell 中沿用同一个 `$hook` 路径，按当前宿主执行 `python -I $hook ensure --host claude` 或 `python -I $hook ensure --host deepseek`。当前版本返回 `mode: manual` 和降级原因。组长在组账记录交接编号、版本和收件人，读回送达，五分钟后核对首个实际操作；用户手停时暂停续办。[手动交接步骤](skills/mattskills-enhanced/SKILL.md#手动交接)
