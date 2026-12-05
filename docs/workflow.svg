@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="650" viewBox="0 0 800 650" role="img" aria-labelledby="title desc">
+  <title id="title">组长并行派工与逐票审核流程</title>
+  <desc id="desc">主会话拆票或接收已有工单，组长派工，执行会话并行工作。审核时发现遗漏则查重并补票派工，需返修则交原会话再审，通过后按批交付并登记送达。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#53677b"/></marker>
+    <style>
+      text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 21px; fill: #192f42; text-anchor: middle; }
+      .title { font-weight: 700; }
+      .note { font-size: 18px; fill: #354c60; }
+      .node { fill: #f3f7fb; stroke: #73899c; stroke-width: 1.5; }
+      .lead { fill: #dceefe; stroke: #4074a0; }
+      .ok { fill: #e4f4ed; stroke: #53856f; }
+      .edge { fill: none; stroke: #53677b; stroke-width: 2; stroke-linejoin: round; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="800" height="650" rx="14" fill="#fff"/>
+  <g class="edge">
+    <path d="M265 69V86H365V103"/><path d="M535 69V86H435V103"/>
+    <path d="M365 153V175H231V196"/><path d="M435 153V175H569V196"/>
+    <path d="M231 250V271H365V294"/><path d="M569 250V271H435V294"/>
+    <path d="M310 320H156V370"/><path d="M400 346V370"/><path d="M490 320H645V370"/>
+    <path d="M46 414H19V128H286"/><path d="M747 414H778V278H490V302"/>
+    <path d="M400 459V483"/><path d="M400 553V578"/>
+  </g>
+  <g>
+    <rect class="node" x="146" y="17" width="238" height="52" rx="9"/><text x="265" y="50">主会话写规格、拆票</text>
+    <rect class="node" x="422" y="17" width="226" height="52" rx="9"/><text x="535" y="50">接入已有实施工单</text>
+    <rect class="node lead" x="287" y="103" width="226" height="50" rx="9"/><text class="title" x="400" y="136">组长按依赖派工</text>
+    <rect class="node" x="119" y="197" width="224" height="53" rx="9"/><text x="231" y="231">执行会话 A · 工单 A</text>
+    <rect class="node" x="457" y="197" width="224" height="53" rx="9"/><text x="569" y="231">执行会话 B · 工单 B</text>
+    <rect class="node lead" x="308" y="294" width="184" height="52" rx="9"/><text class="title" x="400" y="328">组长逐票审核</text>
+    <rect class="node" x="46" y="371" width="220" height="88" rx="9"/><text class="title" x="156" y="402">发现遗漏</text><text class="note" x="156" y="430">查重，复用或新建工单</text>
+    <rect class="node ok" x="302" y="371" width="196" height="88" rx="9"/><text class="title" x="400" y="403">审核通过</text><text class="note" x="400" y="430">记录版本与证据</text>
+    <rect class="node" x="543" y="371" width="204" height="88" rx="9"/><text class="title" x="645" y="403">需要返修</text><text class="note" x="645" y="430">原会话修改后再审</text>
+    <rect class="node" x="175" y="484" width="450" height="69" rx="9"/><text x="400" y="513">按本批约定送审</text><text class="note" x="400" y="540">分批交付已签票，或整批签收后验证集成版本</text>
+    <rect class="node ok" x="188" y="579" width="424" height="53" rx="9"/><text class="title" x="400" y="613">送达指定位置，读回并记入组账</text>
+  </g>
+</svg>

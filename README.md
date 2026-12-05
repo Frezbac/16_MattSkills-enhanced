@@ -4,28 +4,7 @@ MattSkills-enhanced 配合 Matt Pocock 的工程工作流，把需要多个 agen
 
 ## 工作模式
 
-```mermaid
-flowchart TD
-    goal["复杂目标"] --> plan["主会话写规格、拆工单"]
-    plan --> lead["组长按依赖派工"]
-    existing["已有实施工单"] --> lead
-    lead --> a["工单 A · 执行会话 A"]
-    lead --> b["工单 B · 执行会话 B"]
-    a --> review{"组长逐票审核：这张票通过了吗？"}
-    b --> review
-    review -->|发现实现本批目标还缺工作| lookup{"组长查重：已有工单负责吗？"}
-    lookup -->|有| owner["交原负责人接续"]
-    owner --> review
-    lookup -->|无，可独立验收| ticket["组长创建 issue，写明依赖与验收条件"]
-    ticket --> lead
-    review -->|需返修| repair["原执行会话修正并提交新版本"]
-    repair --> review
-    review -->|通过| batch{"本批如何送审？"}
-    batch -->|分批| partial["先交付已签收的工单"]
-    batch -->|整批| whole["全批签收后验证同一集成版本"]
-    partial --> receipt["组长送达指定位置，读回并记入组账"]
-    whole --> receipt
-```
+![并行派工、发现遗漏后补票、原会话返修与批次交付流程](docs/workflow.svg)
 
 图中 A、B 是两张可以并行的工单，各自在独立工作树中执行。组长逐票审核，一张票返修时，另一张仍可推进。
 
