@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="650" viewBox="0 0 800 650" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="975" viewBox="0 0 800 975" role="img" aria-labelledby="title desc">
   <title id="title">组长并行派工与逐票审核流程</title>
-  <desc id="desc">主会话拆票或接收已有工单，组长派工，执行会话并行工作。审核时发现遗漏则查重并补票派工，需返修则交原会话再审，通过后按批交付并登记送达。</desc>
+  <desc id="desc">组长派工、审核、补票并按批交付。磁盘清理 agent 平时只读盘点；项目确认工单已合入且已关闭后，清理会话逐树检查，回收安全的工作树并保留仍在使用的工作树。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#53677b"/></marker>
     <style>
@@ -13,7 +13,7 @@
       .edge { fill: none; stroke: #53677b; stroke-width: 2; stroke-linejoin: round; marker-end: url(#arrow); }
     </style>
   </defs>
-  <rect width="800" height="650" rx="14" fill="#fff"/>
+  <rect width="800" height="975" rx="14" fill="#fff"/>
   <g class="edge">
     <path d="M265 69V86H365V103"/><path d="M535 69V86H435V103"/>
     <path d="M365 153V175H231V196"/><path d="M435 153V175H569V196"/>
@@ -21,6 +21,7 @@
     <path d="M310 320H156V370"/><path d="M400 346V370"/><path d="M490 320H645V370"/>
     <path d="M46 414H19V128H286"/><path d="M747 414H778V278H490V302"/>
     <path d="M400 459V483"/><path d="M400 553V578"/>
+    <path d="M400 632V658"/><path d="M400 722V763"/><path d="M258 799H200V868"/><path d="M542 799H600V868"/>
   </g>
   <g>
     <rect class="node" x="146" y="17" width="238" height="52" rx="9"/><text x="265" y="50">主会话写规格、拆票</text>
@@ -34,5 +35,9 @@
     <rect class="node" x="543" y="371" width="204" height="88" rx="9"/><text class="title" x="645" y="403">需要返修</text><text class="note" x="645" y="430">原会话修改后再审</text>
     <rect class="node" x="175" y="484" width="450" height="69" rx="9"/><text x="400" y="513">按本批约定送审</text><text class="note" x="400" y="540">分批交付已签票，或整批签收后验证集成版本</text>
     <rect class="node ok" x="188" y="579" width="424" height="53" rx="9"/><text class="title" x="400" y="613">送达指定位置，读回并记入组账</text>
+    <rect class="node" x="128" y="659" width="544" height="63" rx="9"/><text class="title" x="400" y="686">项目确认：工单已合入且已关闭</text><text class="note" x="400" y="712">将票号、合入证据和指定工作树交给清理会话</text>
+    <rect class="node lead" x="258" y="764" width="284" height="72" rx="9"/><text class="title" x="400" y="794">磁盘清理 agent 逐树检查</text><text class="note" x="400" y="823">平时只读盘点容量</text>
+    <rect class="node" x="51" y="869" width="298" height="82" rx="9"/><text class="title" x="200" y="901">仍有改动或使用中</text><text class="note" x="200" y="932">保留工作树，记录原因</text>
+    <rect class="node ok" x="451" y="869" width="298" height="82" rx="9"/><text class="title" x="600" y="901">已确认可安全回收</text><text class="note" x="600" y="932">移除工作树，核对并登记回执</text>
   </g>
 </svg>
